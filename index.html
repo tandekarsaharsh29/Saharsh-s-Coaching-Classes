@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Saharsh's Coaching Classes — Excellence in Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:    #1a2e5a;
+      --navy2:   #0f1e3d;
+      --orange:  #e8630a;
+      --orange2: #f07c28;
+      --cream:   #fdf8f3;
+      --offwhite:#f5f0ea;
+      --light:   #ffffff;
+      --muted:   #6b7280;
+      --border:  #e8e0d5;
+      --ink:     #1c1c2e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--cream); color: var(--ink); overflow-x: hidden; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      box-shadow: 0 2px 16px rgba(26,46,90,0.08);
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo img { height: 48px; width: 48px; object-fit: contain; }
+    .nav-logo-text { line-height: 1.1; }
+    .nav-logo-text .brand { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 800; color: var(--navy); }
+    .nav-logo-text .sub { font-size: 11px; color: var(--orange); font-weight: 600; letter-spacing: 0.05em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta {
+      background: var(--orange); color: white !important;
+      padding: 10px 24px; border-radius: 8px; font-weight: 600 !important;
+      transition: background 0.2s, transform 0.2s !important;
+      font-size: 14px !important;
+    }
+    .nav-cta:hover { background: var(--orange2) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #243b6e 55%, #1a3a6a 100%);
+      padding: 80px 40px 0;
+      position: relative;
+      overflow: hidden;
+      min-height: 90vh;
+      display: flex; align-items: flex-end;
+    }
+    /* background pattern */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(232,99,10,0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    /* floating circles deco */
+    .hero-deco {
+      position: absolute; top: 0; right: 0;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,99,10,0.12) 0%, transparent 70%);
+      transform: translate(30%, -30%);
+    }
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 40px; align-items: flex-end;
+      position: relative; z-index: 10;
+    }
+    .hero-text { padding-bottom: 80px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,99,10,0.2); border: 1px solid rgba(232,99,10,0.4);
+      color: #f9a96e; font-size: 12px; font-weight: 600;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      animation: fadeUp 0.7s ease both;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); display: inline-block; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 800; line-height: 1.1;
+      color: white; margin-bottom: 20px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--orange2); }
+    .hero-sub {
+      font-size: 17px; color: rgba(255,255,255,0.7);
+      line-height: 1.8; max-width: 520px; margin-bottom: 40px;
+      font-weight: 300;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+    .hero-pills {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px;
+      animation: fadeUp 0.7s 0.28s ease both;
+    }
+    .pill {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 500;
+      padding: 6px 16px; border-radius: 100px;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+      animation: fadeUp 0.7s 0.35s ease both;
+    }
+    .btn-orange {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--orange); color: white; font-size: 16px; font-weight: 600;
+      padding: 14px 32px; border-radius: 10px; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(232,99,10,0.4);
+      transition: all 0.2s;
+    }
+    .btn-orange:hover { background: var(--orange2); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(232,99,10,0.5); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 2px solid rgba(255,255,255,0.3); color: white;
+      font-size: 15px; font-weight: 500; padding: 13px 28px; border-radius: 10px;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+    /* founder photo in hero */
+    .hero-photo-wrap {
+      position: relative; flex-shrink: 0;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-photo {
+      width: 320px;
+      display: block;
+      border-radius: 20px 20px 0 0;
+      object-fit: cover; object-position: top center;
+      box-shadow: 0 -20px 60px rgba(0,0,0,0.3);
+    }
+    .hero-photo-badge {
+      position: absolute; bottom: 24px; left: -24px;
+      background: white; border-radius: 14px;
+      padding: 14px 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hpb-icon { font-size: 28px; }
+    .hpb-text .num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--navy); line-height: 1; }
+    .hpb-text .lbl { font-size: 11px; color: var(--muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--orange);
+      padding: 28px 40px;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px; text-align: center;
+    }
+    .stat-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; font-weight: 800; color: white; line-height: 1;
+    }
+    .stat-item .lbl { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+
+    /* ── SECTIONS SHARED ── */
+    .section { padding: 90px 40px; }
+    .sec-container { max-width: 1100px; margin: 0 auto; }
+    .sec-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--orange);
+      border-left: 3px solid var(--orange); padding-left: 12px; margin-bottom: 16px;
+    }
+    .sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 3.5vw, 44px); font-weight: 800;
+      color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+    }
+    .sec-sub { font-size: 16px; color: var(--muted); line-height: 1.8; max-width: 560px; }
+
+    /* ── COURSES ── */
+    .courses { background: var(--light); }
+    .courses-header { text-align: center; margin-bottom: 60px; }
+    .courses-header .sec-sub { margin: 0 auto; }
+    .courses-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .course-card {
+      border: 2px solid var(--border);
+      border-radius: 16px; padding: 32px 28px;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      background: white;
+    }
+    .course-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--orange);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .course-card:hover { border-color: var(--orange); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,46,90,0.1); }
+    .course-card:hover::before { transform: scaleX(1); }
+    .course-icon { font-size: 36px; margin-bottom: 20px; }
+    .course-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .course-card p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+    .course-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ctag {
+      background: var(--offwhite); border: 1px solid var(--border);
+      color: var(--navy); font-size: 11px; font-weight: 600;
+      padding: 4px 12px; border-radius: 6px; letter-spacing: 0.04em;
+    }
+
+    /* ── ABOUT / FOUNDER ── */
+    .about { background: var(--cream); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .about-photo-wrap { position: relative; }
+    .about-photo {
+      width: 100%; border-radius: 20px;
+      object-fit: cover; object-position: top center; height: 500px;
+      box-shadow: 20px 20px 0 var(--orange);
+    }
+    .about-text .sec-title { margin-top: 12px; }
+    .about-text p { font-size: 15px; color: var(--muted); line-height: 1.9; margin-bottom: 16px; }
+    .about-points { list-style: none; margin: 24px 0; }
+    .about-points li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; color: var(--ink); padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-points li:last-child { border-bottom: none; }
+    .about-points li .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── WHY US ── */
+    .why { background: var(--navy); }
+    .why .sec-title { color: white; }
+    .why .sec-sub { color: rgba(255,255,255,0.6); }
+    .why-header { margin-bottom: 56px; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .why-card {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 32px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+    .why-card .icon { font-size: 36px; margin-bottom: 20px; }
+    .why-card h3 { font-size: 18px; font-weight: 700; color: white; margin-bottom: 10px; }
+    .why-card p { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.8; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--light); }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .contact-info .sec-title { margin-bottom: 32px; }
+    .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+    .contact-card {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--cream); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 22px;
+      transition: border-color 0.2s;
+    }
+    .contact-card:hover { border-color: var(--orange); }
+    .cc-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(232,99,10,0.1);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      flex-shrink: 0;
+    }
+    .cc-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .cc-value { font-size: 15px; font-weight: 600; color: var(--navy); margin-top: 2px; }
+    .cc-value a { color: inherit; text-decoration: none; }
+    .cc-value a:hover { color: var(--orange); }
+
+    /* contact form */
+    .contact-form h3 {
+      font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700;
+      color: var(--navy); margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 13px 16px;
+      border: 2px solid var(--border); border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: var(--ink);
+      background: var(--cream); outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--orange); background: white;
+    }
+    .form-group textarea { resize: vertical; height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .btn-submit {
+      width: 100%; padding: 15px; background: var(--orange);
+      color: white; font-size: 16px; font-weight: 700;
+      border: none; border-radius: 10px; cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      box-shadow: 0 8px 24px rgba(232,99,10,0.35);
+      transition: all 0.2s;
+    }
+    .btn-submit:hover { background: var(--orange2); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy2); color: rgba(255,255,255,0.5);
+      padding: 48px 40px 28px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand img { height: 40px; }
+    .footer-brand-text .name { font-size: 15px; font-weight: 700; color: white; }
+    .footer-brand-text .tagline { font-size: 12px; color: rgba(255,255,255,0.4); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--orange2); }
+    .footer-copy {
+      max-width: 1100px; margin: 28px auto 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 20px;
+      font-size: 12px; text-align: center; color: rgba(255,255,255,0.3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photo-wrap { display: none; }
+      .hero-text { padding-bottom: 60px; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .about-photo { height: 320px; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .contact-inner { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      nav { padding: 0 20px; }
+      .nav-links .nav-cta { display: flex; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .section { padding: 60px 20px; }
+    }
+    @media (max-width: 560px) {
+      .courses-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero { padding: 60px 20px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <img src="logo.jpeg" alt="Logo"/>
+      <div class="nav-logo-text">
+        <div class="brand">Saharsh's</div>
+        <div class="sub">Coaching Classes</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#courses">Courses</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-cta">Enroll Now →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><span></span> Hyderabad's Trusted Home Tutor</div>
+      <h1>Learn Smarter.<br/><em>Score Higher.</em><br/>Grow Stronger.</h1>
+      <p class="hero-sub">Expert home tuitions for 9th &amp; 10th (SSC, CBSE, ICSE, IGCSE) and Intermediate (MPC, MEC, CEC). Personalised attention that makes every student shine.</p>
+      <div class="hero-pills">
+        <span class="pill">📚 9th &amp; 10th Standard</span>
+        <span class="pill">🎓 Intermediate Groups</span>
+        <span class="pill">🌐 Multi-Board</span>
+        <span class="pill">🏠 Home Tuitions</span>
+      </div>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-orange">Book a Free Session →</a>
+        <a href="#courses" class="btn-outline">View Courses</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <img class="hero-photo" src="Saharsh.jpg" alt="Tandekar Saharsh — Founder& Tutor" style="height:480px;"/>
+      <div class="hero-photo-badge">
+        <span class="hpb-icon">🏆</span>
+        <div class="hpb-text">
+          <div class="num">500+</div>
+          <div class="lbl">Students Guided</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="num">500+</div><div class="lbl">Students Taught</div></div>
+    <div class="stat-item"><div class="num">4</div><div class="lbl">Boards Covered</div></div>
+    <div class="stat-item"><div class="num">95%</div><div class="lbl">Pass Rate</div></div>
+    <div class="stat-item"><div class="num">5★</div><div class="lbl">Parent Rating</div></div>
+  </div>
+</div>
+
+<!-- ── COURSES ── -->
+<section class="section courses" id="courses">
+  <div class="sec-container">
+    <div class="courses-header">
+      <span class="sec-tag">What We Teach</span>
+      <h2 class="sec-title">Courses &amp; Programs</h2>
+      <p class="sec-sub">From school foundations to intermediate excellence — we cover every subject, every board, every student's need.</p>
+    </div>
+    <div class="courses-grid">
+
+      <div class="course-card">
+        <div class="course-icon">📘</div>
+        <h3>9th &amp; 10th Standard</h3>
+        <p>Strong foundation in all core subjects. Build the conceptual clarity that defines your board exam performance.</p>
+        <div class="course-tags">
+          <span class="ctag">SSC</span><span class="ctag">CBSE</span><span class="ctag">ICSE</span><span class="ctag">IGCSE</span>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-icon">🔬</div>
+        <h3>Intermediate — MPC</h3>
+        <p>Maths, Physics &amp; Chemistry for engineering aspirants. Conceptual depth with exam-focused practice.</p>
+        <div class="course-tags">
+          <span class="ctag">Maths</span><span class="ctag">Physics</span><span class="ctag">Chemistry</span>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-icon">📊</div>
+        <h3>Intermediate — MEC</h3>
+        <p>Maths, Economics &amp; Commerce. Master numbers and market concepts for business and CA pathways.</p>
+        <div class="course-tags">
+          <span class="ctag">Maths</span><span class="ctag">Economics</span><span class="ctag">Commerce</span>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-icon">📰</div>
+        <h3>Intermediate — CEC</h3>
+        <p>Civics, Economics &amp; Commerce for arts stream students. Clear concepts with real-world connections.</p>
+        <div class="course-tags">
+          <span class="ctag">Civics</span><span class="ctag">Economics</span><span class="ctag">Commerce</span>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <div class="course-icon">🔤</div>
+        <h3>Languages</h3>
+        <p>English grammar, literature and writing skills, plus Sanskrit — designed for board exams and beyond.</p>
+        <div class="course-tags">
+          <span class="ctag">English</span><span class="ctag">Sanskrit</span>
+        </div>
+      </div>
+
+      <div class="course-card" style="background: linear-gradient(135deg, var(--navy) 0%, #243b6e 100%); border-color: transparent;">
+        <div class="course-icon">🏠</div>
+        <h3 style="color:white;">Home Tuitions</h3>
+        <p style="color:rgba(255,255,255,0.7);">We come to you! Comfortable, focused learning in your own home. Available across Mehdipatnam, Attapur &amp; Gudimalkapur.</p>
+        <div class="course-tags">
+          <span class="ctag" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);color:white;">After 5 PM</span>
+          <span class="ctag" style="background:rgba(232,99,10,0.3);border-color:rgba(232,99,10,0.5);color:#f9a96e;">Flexible Slots</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="section about" id="about">
+  <div class="sec-container">
+    <div class="about-inner">
+      <div class="about-photo-wrap">
+        <img class="about-photo" src="Saharsh.jpg" alt="Tandekar Saharsh — Founder"/>
+      </div>
+      <div class="about-text">
+        <span class="sec-tag">Meet Your Tutor</span>
+        <h2 class="sec-title">Tandekar Saharsh</h2>
+        <p>Hi! I'm Saharsh — founder, head tutor, and the face behind Saharsh's Coaching Classes. I believe every student has the potential to excel; sometimes they just need the right guide, the right pace, and the right encouragement.</p>
+        <p>I teach students from 9th standard all the way through Intermediate, covering multiple boards and streams. My approach is simple: understand each student's learning style and tailor every session to their needs.</p>
+        <ul class="about-points">
+          <li><span class="icon">✅</span> One-on-one and small batch home tuitions for better focus</li>
+          <li><span class="icon">✅</span> Covers SSC, CBSE, ICSE &amp; IGCSE boards with equal expertise</li>
+          <li><span class="icon">✅</span> Personalised study plans and regular progress reviews</li>
+          <li><span class="icon">✅</span> Evening sessions (after 5 PM) for school-going students</li>
+          <li><span class="icon">✅</span> Available across Mehdipatnam, Attapur &amp; Gudimalkapur</li>
+        </ul>
+        <a href="#contact" class="btn-orange" style="margin-top:8px;">Talk to Saharsh →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section class="section why">
+  <div class="sec-container">
+    <div class="why-header">
+      <span class="sec-tag" style="color:#f9a96e;border-color:#f9a96e;">Why Choose Us</span>
+      <h2 class="sec-title">What Makes Us Different</h2>
+      <p class="sec-sub">We're not just another tuition centre. We're your child's personal academic partner.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="icon">🎯</div><h3>Personalised Attention</h3><p>Small batches and 1-on-1 sessions mean your child never gets lost in a crowd. Every doubt is addressed, every concept mastered.</p></div>
+      <div class="why-card"><div class="icon">🏠</div><h3>Convenient Home Visits</h3><p>We bring the classroom to you. No travel time, no rushing — learn in the comfort of your own home at a time that suits you.</p></div>
+      <div class="why-card"><div class="icon">📋</div><h3>Multi-Board Expertise</h3><p>Whether it's SSC, CBSE, ICSE or IGCSE — we know each board's syllabus, exam pattern and scoring strategy inside out.</p></div>
+      <div class="why-card"><div class="icon">📈</div><h3>Result-Oriented Teaching</h3><p>Regular tests, mock papers and revision sessions keep students on track. We focus on understanding, not just marks.</p></div>
+      <div class="why-card"><div class="icon">🕔</div><h3>Flexible Evening Slots</h3><p>Sessions after 5 PM fit perfectly around school hours. No missed classes, no conflicts — just consistent learning.</p></div>
+      <div class="why-card"><div class="icon">💬</div><h3>Open Communication</h3><p>Parents receive regular updates on their child's progress. We believe learning is a three-way partnership.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="section contact" id="contact">
+  <div class="sec-container">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="sec-tag">Get in Touch</span>
+        <h2 class="sec-title">Book Your<br/>Free Demo Session</h2>
+        <p style="font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:36px;">Reach out directly or fill the form — Saharsh will personally get back to you within a few hours.</p>
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="cc-icon">📞</div>
+            <div><div class="cc-label">Call / WhatsApp</div><div class="cc-value"><a href="tel:9515126583">+91 9515126583</a></div></div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">✉️</div>
+            <div><div class="cc-label">Email</div><div class="cc-value"><a href="mailto:tandekarsohan39@gmail.com">tandekarsohan39@gmail.com</a></div></div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">📍</div>
+            <div><div class="cc-label">Area Served</div><div class="cc-value">Mehdipatnam · Attapur · Gudimalkapur</div></div>
+          </div>
+          <div class="contact-card">
+            <div class="cc-icon">🕔</div>
+            <div><div class="cc-label">Session Timings</div><div class="cc-value">After 5:00 PM (Mon – Sat)</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Send an Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Student Name</label><input type="text" placeholder="Full Name"/></div>
+          <div class="form-group"><label>Parent's Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+        </div>
+        <div class="form-group"><label>Standard / Class</label>
+          <select>
+            <option value="">Select Standard</option>
+            <option>9th Standard</option>
+            <option>10th Standard</option>
+            <option>Intermediate — MPC</option>
+            <option>Intermediate — MEC</option>
+            <option>Intermediate — CEC</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Board</label>
+          <select>
+            <option value="">Select Board</option>
+            <option>SSC (State Board)</option>
+            <option>CBSE</option>
+            <option>ICSE</option>
+            <option>IGCSE</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Subject / Message</label><textarea placeholder="Which subjects do you need help with? Any specific topics?"></textarea></div>
+        <button class="btn-submit" onclick="alert('Thank you! Saharsh will contact you shortly. 📚')">Book Free Session →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="logo.jpeg" alt="Logo"/>
+      <div class="footer-brand-text">
+        <div class="name">Saharsh's Coaching Classes</div>
+        <div class="tagline">Excellence in Education · Hyderabad</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#courses">Courses</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:9515126583">+91 9515126583</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 2026 Saharsh's Coaching Classes. Crafted with ❤️ for every student's success.
+  </div>
+</footer>
+
+</body>
+</html>
